@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>RISA Labs Growth APM Assignment — Aditya Raj Kaushik</title>
+<style>
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    font-family: "Segoe UI", "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #eef2f7;
+    color: #1f2937;
+  }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    background: #fafafc;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .top-ribbon {
+    height: 8px;
+    width: 100%;
+    background: #8aa4ff;
+    flex-shrink: 0;
+  }
+  .bottom-ribbon {
+    height: 11px;
+    width: 100%;
+    background: #f58982;
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 30px 4px 30px;
+    flex-shrink: 0;
+  }
+  .risa-logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: #111827;
+    line-height: 1;
+  }
+  .nav-pill {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    padding: 7px 34px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #dce4ff 0%, #cdd8ff 100%);
+    border: 1.5px solid #8ea6f8;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #4b5563;
+  }
+  .nav-pill .active {
+    color: #111827;
+    font-weight: 800;
+  }
+  .author-box {
+    text-align: right;
+  }
+  .author-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .author-sub {
+    font-size: 10.5px;
+    color: #6b7280;
+    margin-top: 1px;
+  }
+  .title-block {
+    text-align: center;
+    margin: 2px 30px 14px 30px;
+    flex-shrink: 0;
+  }
+  .tracked-h1 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    color: #111827;
+    text-transform: uppercase;
+  }
+  .lead-sub {
+    font-size: 12.2px;
+    color: #374151;
+    margin-top: 3px;
+    font-weight: 500;
+  }
+  .body-area {
+    padding: 0 30px 12px 30px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  .card-blue {
+    background: #ffffff;
+    border: 1.5px solid #9db4ff;
+    border-radius: 16px;
+    padding: 18px 14px 12px 14px;
+    position: relative;
+  }
+  .card-coral {
+    background: #ffffff;
+    border: 1.5px solid #f7a49e;
+    border-radius: 16px;
+    padding: 18px 14px 12px 14px;
+    position: relative;
+  }
+  .pill {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 3px 16px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .pill-blue { background: #7d99ff; }
+  .pill-coral { background: #f58982; }
+  .soft-coral {
+    background: linear-gradient(180deg, #ffe7e5 0%, #fff4f3 100%);
+    border: 1.3px solid #fecaca;
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .soft-blue {
+    background: linear-gradient(180deg, #eaefff 0%, #f5f7ff 100%);
+    border: 1.3px solid #c7d2fe;
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .box-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #111827;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .sub-h {
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 6px;
+    margin-bottom: 3px;
+  }
+  .sub-blue { color: #4f6ef7; }
+  .sub-coral { color: #e05a52; }
+  ul.pts {
+    list-style: none;
+    font-size: 11.2px;
+    line-height: 1.38;
+    color: #1f2937;
+  }
+  ul.pts li {
+    position: relative;
+    padding-left: 12px;
+    margin-bottom: 4px;
+  }
+  ul.pts li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #4f6ef7;
+    font-weight: 900;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1: AUDIENCE, FUNNEL & CONSTRAINTS ==================== -->
+<section class="slide">
+  <div class="top-ribbon"></div>
+  <div class="header">
+    <div class="risa-logo">RISA</div>
+    <div class="nav-pill">
+      <span class="active">1. Audience &amp; Goal</span>
+      <span>2. Five Bets</span>
+      <span>3. Early Signals</span>
+    </div>
+    <div class="author-box">
+      <div class="author-name">Aditya Raj Kaushik · Bengaluru</div>
+      <div class="author-sub">Challenge A: Attendee Growth · Slide 1 of 3</div>
+    </div>
+  </div>
+
+  <div class="title-block">
+    <div class="tracked-h1">WHO WE TARGET &amp; HOW HIGH WE CAN AIM</div>
+    <div class="lead-sub">With a ₹300,000 budget, moving spend out of cold ads and closing our no-show gap lifts attendance from <strong>2,050</strong> to <strong>2,750 (Base)</strong> or <strong>3,350 (Stretch)</strong>.</div>
+  </div>
+
+  <div class="body-area" style="display:grid; grid-template-columns: 1.24fr 1.06fr 0.78fr; gap:14px; align-items:stretch;">
+
+    <!-- COL 1: 2x2 AUDIENCE MATRIX (FILLED & BIGGER FONTS) -->
+    <div style="position:relative; padding: 6px 2px 20px 26px; display:flex; flex-direction:column;">
+      <div style="position:absolute; left:0; top:0; bottom:20px; width:20px; display:flex; align-items:center; justify-content:center; writing-mode:vertical-rl; transform:rotate(180deg); font-size:11.5px; font-weight:700; color:#1f2937; white-space:nowrap;">Show-Up Rate &amp; Fit →</div>
+      <div style="position:absolute; bottom:1px; left:54%; transform:translateX(-50%); font-size:11.5px; font-weight:700; color:#1f2937;">Campus Reach →</div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:14px; flex:1; border-left:2px solid #1f2937; border-bottom:2px solid #1f2937; padding:10px 6px 12px 12px;">
+
+        <!-- Searchers -->
+        <div class="card-coral" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <span class="pill pill-coral">Searchers (C06)</span>
+          <div>
+            <p style="font-size:11.2px; color:#111827; line-height:1.36;">Students actively Googling fest dates, passes, and workshops (~25k/mo).</p>
+            <div class="sub-h sub-coral">How they behaved</div>
+            <ul class="pts">
+              <li><strong>290 leads → 250 regs → 195 visitors</strong> (78% reg-to-visit).</li>
+              <li>220 downloaded the fest brochure before registering.</li>
+            </ul>
+            <div class="sub-h sub-coral">Action in our plan</div>
+            <ul class="pts">
+              <li>Keep schedule &amp; FAQ pages indexed at <strong>₹72/visitor</strong>.</li>
+            </ul>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#fff4f3; border-radius:9px; padding:6px 10px; font-size:10.8px; color:#9f1239; font-weight:700;">
+            <span>Keep steady · ₹14k–₹20k</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e05a52" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+        </div>
+
+        <!-- Club Cohorts -->
+        <div class="card-blue" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <span class="pill pill-blue">College Clubs (C04 &amp; C07)</span>
+          <div>
+            <p style="font-size:11.2px; color:#111827; line-height:1.36;">Tech, design &amp; cultural club members across Bengaluru (~45k students).</p>
+            <div class="sub-h sub-blue">Why they win</div>
+            <ul class="pts">
+              <li>Highest show-up in our data: <strong>85.6%</strong> (C04) &amp; <strong>82.5%</strong> (C07).</li>
+              <li><strong>550 visitors</strong> at ₹81–₹97 each; 556 brochure downloads.</li>
+            </ul>
+            <div class="sub-h sub-blue">Action in our plan</div>
+            <ul class="pts">
+              <li>Anchor growth with 4+ member club cohort bundles.</li>
+            </ul>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#eef2ff; border-radius:9px; padding:6px 10px; font-size:10.8px; color:#3730a3; font-weight:700;">
+            <span>Top priority · Group passes</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f6ef7" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+        </div>
+
+        <!-- Cold Social -->
+        <div class="card-coral" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <span class="pill pill-coral">Cold Social &amp; Creators (C02/C03)</span>
+          <div>
+            <p style="font-size:11.2px; color:#111827; line-height:1.36;">Broad social ad scrollers &amp; flat-fee creator audiences (150k+ reach).</p>
+            <div class="sub-h sub-coral">Why we cut them</div>
+            <ul class="pts">
+              <li>Burned <strong>₹152k (55.5% spend)</strong> for just 515 visitors.</li>
+              <li><strong>50% no-show rate</strong> &amp; 160 opt-outs (117 in C02 alone).</li>
+            </ul>
+            <div class="sub-h sub-coral">Action in our plan</div>
+            <ul class="pts">
+              <li>Kill cold ads; spend only on warm retargeting.</li>
+            </ul>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#fff4f3; border-radius:9px; padding:6px 10px; font-size:10.8px; color:#9f1239; font-weight:700;">
+            <span>Deprioritize · ₹274–₹337/vis</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e05a52" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+          </div>
+        </div>
+
+        <!-- Friend Squads -->
+        <div class="card-blue" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <span class="pill pill-blue">Friend Squads (C05 &amp; C01)</span>
+          <div>
+            <p style="font-size:11.2px; color:#111827; line-height:1.36;">Peers invited by registered friends &amp; campus reps (~80k reach).</p>
+            <div class="sub-h sub-blue">Why they scale</div>
+            <ul class="pts">
+              <li>Referrals cost just <strong>₹69/visitor</strong> (our cheapest channel).</li>
+              <li><strong>665 visitors</strong> at 75–79% show-up; 153 event questions.</li>
+            </ul>
+            <div class="sub-h sub-blue">Action in our plan</div>
+            <ul class="pts">
+              <li>Pay bounties &amp; perks only on verified gate check-ins.</li>
+            </ul>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#eef2ff; border-radius:9px; padding:6px 10px; font-size:10.8px; color:#3730a3; font-weight:700;">
+            <span>Scale hard · Squad rewards</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f6ef7" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COL 2: QUANTITATIVE FUNNEL MODEL -->
+    <div class="card-blue" style="display:flex; flex-direction:column; justify-content:space-between; gap:8px; padding:20px 14px 12px 14px;">
+      <span class="pill pill-blue">Attendee Funnel: Baseline vs. Plan</span>
+
+      <div style="display:grid; grid-template-columns:1.18fr 0.66fr 0.86fr 0.86fr; gap:6px; font-size:11px; font-weight:800; color:#4b5563; padding:0 10px;">
+        <span>Stage</span>
+        <span style="text-align:right;">Actual</span>
+        <span style="text-align:right; color:#4f6ef7;">Base Case</span>
+        <span style="text-align:right; color:#0f766e;">Stretch</span>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:6px; flex:1; justify-content:space-between;">
+        <div style="display:grid; grid-template-columns:1.18fr 0.66fr 0.86fr 0.86fr; gap:6px; align-items:center; background:#f8fafc; border-radius:10px; padding:7px 10px; font-size:11.5px;">
+          <span style="font-weight:700;">Marketing Spend</span>
+          <span class="num" style="text-align:right;">₹274k</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#3730a3;">₹300k</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#065f46;">₹300k</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.18fr 0.66fr 0.86fr 0.86fr; gap:6px; align-items:center; background:#f5f7ff; border-radius:10px; padding:7px 10px; font-size:11.5px;">
+          <span style="font-weight:700;">Reported Reach*</span>
+          <span class="num" style="text-align:right;">~476k</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#3730a3;">~520k</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#065f46;">~640k</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.18fr 0.66fr 0.86fr 0.86fr; gap:6px; align-items:center; background:#eef2ff; border-radius:10px; padding:7px 10px; font-size:11.5px;">
+          <span style="font-weight:700;">External Leads</span>
+          <span class="num" style="text-align:right;">3,625</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#3730a3;">4,100</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#065f46;">4,850</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.18fr 0.66fr 0.86fr 0.86fr; gap:6px; align-items:center; background:#e5ebff; border-radius:10px; padding:7px 10px; font-size:11.5px;">
+          <span style="font-weight:700;">Registrations</span>
+          <span class="num" style="text-align:right;">2,800</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#3730a3;">3,400 (83%)</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#065f46;">4,050 (84%)</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.18fr 0.66fr 0.86fr 0.86fr; gap:6px; align-items:center; background:#dce4ff; border-radius:10px; padding:7px 10px; font-size:11.5px;">
+          <span style="font-weight:700;">Confirmed Slots</span>
+          <span class="num" style="text-align:right;">2,500</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#3730a3;">3,120 (92%)</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#065f46;">3,750 (93%)</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.18fr 0.66fr 0.86fr 0.86fr; gap:6px; align-items:center; background:#f0fdf4; border-radius:10px; padding:7px 10px; font-size:11.5px;">
+          <span style="font-weight:700;">Gate + Walk-ins</span>
+          <span class="num" style="text-align:right;">1,925+125</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#3730a3;">2,600+150</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#065f46;">3,180+170</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.18fr 0.66fr 0.86fr 0.86fr; gap:6px; align-items:center; background:#dcfce7; border:1.5px solid #6ee7b7; border-radius:11px; padding:9px 10px; font-size:11.8px; font-weight:800;">
+          <span style="color:#064e3b;">Total Visitors</span>
+          <span class="num" style="text-align:right; color:#be123c;">2,050</span>
+          <span class="num" style="text-align:right; color:#1d4ed8;">2,750 (+34%)</span>
+          <span class="num" style="text-align:right; color:#065f46;">3,350 (+63%)</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.18fr 0.66fr 0.86fr 0.86fr; gap:6px; align-items:center; background:#f8fafc; border-radius:10px; padding:7px 10px; font-size:11.5px;">
+          <span style="font-weight:700;">Cost per Visitor</span>
+          <span class="num" style="text-align:right; font-weight:700;">₹133.7</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#3730a3;">₹109.1</span>
+          <span class="num" style="text-align:right; font-weight:700; color:#065f46;">₹89.6</span>
+        </div>
+      </div>
+
+      <div style="font-size:10.8px; color:#374151; line-height:1.4; background:#f8fafc; border-radius:10px; padding:9px 11px; border:1px solid #e5e7eb;">
+        <strong>Three math levers:</strong> (1) Shift ₹107k from C02/C03 + deploy ₹26k unspent cap into C04/C05; (2) Cut confirmed no-shows from 23% to 16.7% (Base) / 15.2% (Stretch) via T-24h QR nudges; (3) Clear 88 waitlisted &amp; recover 725 form drop-offs.
+      </div>
+    </div>
+
+    <!-- COL 3: PROBLEM & WHY BENGALURU (FULL CONTENT, ZERO DEAD SPACE) -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="soft-coral" style="padding:12px 14px;">
+        <div class="box-kicker">CURRENT PROBLEM</div>
+        <p style="font-size:11.2px; line-height:1.42; color:#1f2937;">
+          We beat our lead target (3,625 vs. 3,600) yet missed our 2,200 visitor goal by 150 (Day 1: 1,430; Day 2: 1,345). Over half the budget (₹152k) went to cold social/creators with 50% no-shows, <strong>575 confirmed students</strong> skipped, 88 stayed waitlisted, and ₹26k went unspent.
+        </p>
+      </div>
+
+      <div class="soft-blue" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:12px 14px;">
+        <div class="box-kicker" style="margin-bottom:2px;">WHY BENGALURU &amp; LIMITS</div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <div style="width:26px; height:26px; border-radius:999px; background:#3b4970; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:12px; font-weight:800;">1</div>
+            <div style="font-size:11px; line-height:1.38; color:#1f2937;">
+              <strong>Metro-linked campus cluster</strong><br/>100+ engineering, design &amp; UG colleges (RVCE, PES, BMS, Christ, IISc, IIIT-B) on Namma Metro ease weekend travel.
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <div style="width:26px; height:26px; border-radius:999px; background:#3b4970; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:12px; font-weight:800;">2</div>
+            <div style="font-size:11px; line-height:1.38; color:#1f2937;">
+              <strong>Budget &amp; ground capacity</strong><br/>Revised limit is ₹300,000. Modeled venue limit is 3,500/day (4,500 2-day unique)—our 3,350 stretch fits safely.
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <div style="width:26px; height:26px; border-radius:999px; background:#3b4970; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:12px; font-weight:800;">3</div>
+            <div style="font-size:11px; line-height:1.38; color:#1f2937;">
+              <strong>Strict data hygiene</strong><br/>Excluded 26 duplicate retry rows, 60 internal/staff/test profiles, and 80 denied or unverified gate scans.
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <div style="width:26px; height:26px; border-radius:999px; background:#3b4970; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:12px; font-weight:800;">4</div>
+            <div style="font-size:11px; line-height:1.38; color:#1f2937;">
+              <strong>Active peer &amp; walk-in culture</strong><br/>Dense student clubs plus 125 organic walk-ins last fest make Bengaluru ideal for group passes and friend-squad loops.
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#ffffff; border:1px solid #c7d2fe; border-radius:10px; padding:8px 10px; text-align:center; font-size:10.8px; font-weight:700; color:#3730a3;">
+          Target Uplift: +700 (Base) to +1,300 (Stretch) Visitors
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="bottom-ribbon"></div>
+</section>
+
+<!-- ==================== SLIDE 2: FIVE BETS & TRADEOFFS ==================== -->
+<section class="slide">
+  <div class="top-ribbon"></div>
+  <div class="header">
+    <div class="risa-logo">RISA</div>
+    <div class="nav-pill">
+      <span>1. Audience &amp; Goal</span>
+      <span class="active">2. Five Bets</span>
+      <span>3. Early Signals</span>
+    </div>
+    <div class="author-box">
+      <div class="author-name">RICE Prioritization · ₹300,000 Cap</div>
+      <div class="author-sub">Challenge A: Attendee Growth · Slide 2 of 3</div>
+    </div>
+  </div>
+
+  <div class="title-block">
+    <div class="tracked-h1">WHERE WE PLACE OUR FIVE BETS</div>
+    <div class="lead-sub">Scored with <strong>RICE</strong> (Reach × Impact × Confidence ÷ Effort). We put 70% of budget into clubs, referrals, and no-show recovery—and cut cold ads.</div>
+  </div>
+
+  <div class="body-area" style="gap:12px;">
+
+    <!-- ROW 1: 3 DOUBLE-DOWN HERO BETS -->
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; padding-top:4px;">
+
+      <div class="card-blue" style="display:flex; flex-direction:column; justify-content:space-between; gap:7px;">
+        <span class="pill pill-blue">#1 Double Down · Club Cohort Passes (C04)</span>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:11.5px; font-weight:700; color:#3730a3;">Budget: ₹75,000 · Wks 2–11 (Meera)</span>
+          <span style="background:#eef2ff; color:#3730a3; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px;">RICE 9.2</span>
+        </div>
+        <p style="font-size:11.2px; color:#1f2937; line-height:1.4;">
+          Sell 4+ student club delegation bundles with reserved workshop seats. College clubs already convert <strong>85.6%</strong> of signups at ₹81 each—when a club registers together, nobody skips alone.
+        </p>
+        <div style="background:#f5f7ff; border-radius:10px; padding:7px 10px; font-size:10.8px; color:#1f2937; display:flex; justify-content:space-between;">
+          <span><strong>Lift:</strong> +420 visitors</span>
+          <span><strong>KPI:</strong> Group size &amp; Reg→Vis %</span>
+        </div>
+      </div>
+
+      <div class="card-blue" style="display:flex; flex-direction:column; justify-content:space-between; gap:7px;">
+        <span class="pill pill-blue">#2 Double Down · Squad Referral Loop (C05)</span>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:11.5px; font-weight:700; color:#3730a3;">Budget: ₹55,000 · Wks 3–11 (Dev)</span>
+          <span style="background:#eef2ff; color:#3730a3; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px;">RICE 8.6</span>
+        </div>
+        <p style="font-size:11.2px; color:#1f2937; line-height:1.4;">
+          Unlock fast-track stage entry or fest merch only when 3 referred friends actually scan in at the gate. Referrals are our cheapest channel (<strong>₹69/visitor</strong>) and reward real attendance, not empty clicks.
+        </p>
+        <div style="background:#f5f7ff; border-radius:10px; padding:7px 10px; font-size:10.8px; color:#1f2937; display:flex; justify-content:space-between;">
+          <span><strong>Lift:</strong> +310 visitors</span>
+          <span><strong>KPI:</strong> K-factor &amp; scan yield</span>
+        </div>
+      </div>
+
+      <div class="card-blue" style="display:flex; flex-direction:column; justify-content:space-between; gap:7px;">
+        <span class="pill pill-blue">#3 Double Down · Day-Before Pass &amp; Waitlist</span>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:11.5px; font-weight:700; color:#3730a3;">Budget: ₹25,000 · Wks 8–12 (Meera)</span>
+          <span style="background:#eef2ff; color:#3730a3; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px;">RICE 8.4</span>
+        </div>
+        <p style="font-size:11.2px; color:#1f2937; line-height:1.4;">
+          Send T-24h WhatsApp QR passes and schedule pins to C02/C03 registrants, and clear all <strong>88 waitlisted</strong> students fast. Rescuing our 575 confirmed no-shows beats buying expensive cold traffic.
+        </p>
+        <div style="background:#f5f7ff; border-radius:10px; padding:7px 10px; font-size:10.8px; color:#1f2937; display:flex; justify-content:space-between;">
+          <span><strong>Lift:</strong> +240 visitors</span>
+          <span><strong>KPI:</strong> Conf→Vis % (≥83%)</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ROW 2: BETS #4 & #5 -->
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; padding-top:4px;">
+
+      <div class="card-blue" style="display:flex; flex-direction:column; justify-content:space-between; gap:6px; border-color:#c7d2fe;">
+        <span class="pill pill-blue">#4 Optimize · Ambassador Check-In Bounties (C01)</span>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:11.5px; font-weight:700; color:#3730a3;">Budget: ₹55,000 · Wks 2–12 (Meera + 20 campus reps)</span>
+          <span style="background:#eef2ff; color:#3730a3; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px;">RICE 6.8</span>
+        </div>
+        <p style="font-size:11.2px; color:#1f2937; line-height:1.4;">
+          Stop paying campus reps flat stipends per signup—tie tiered bonuses strictly to verified Day 1 &amp; Day 2 gate check-ins so reps follow up with recruits (+180 visitors; test 20 reps; target ≥78% show-up).
+        </p>
+      </div>
+
+      <div class="card-coral" style="display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
+        <span class="pill pill-coral">#5 Cap &amp; Cut Cold · Paid Social &amp; Creators (C02/C03)</span>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:11.5px; font-weight:700; color:#9f1239;">Capped at ₹55,000 (down from ₹152k) · Arjun &amp; Nisha</span>
+          <span style="background:#ffe4e6; color:#9f1239; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px;">RICE 3.1</span>
+        </div>
+        <p style="font-size:11.2px; color:#1f2937; line-height:1.4;">
+          Kill broad cold ads and flat creator fees that burned ₹152k at 50% no-show. Spend only on warm retargeting of brochure downloaders &amp; page visitors plus check-in-based creator codes (saves ₹97k).
+        </p>
+      </div>
+
+    </div>
+
+    <!-- ROW 3: EXPANDED & FULL BOTTOM TRADEOFF PANELS WITH SPOT ILLUSTRATIONS -->
+    <div style="display:grid; grid-template-columns: 1.05fr 1fr 1fr; gap:14px; flex:1;">
+
+      <!-- Budget Bar + Channel Breakdown + Image -->
+      <div class="soft-blue" style="display:flex; flex-direction:column; justify-content:space-between; gap:8px; padding:12px 14px;">
+        <div>
+          <div class="box-kicker" style="margin-bottom:6px;">WHERE THE ₹300K GOES</div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:10.8px; font-weight:700; margin-bottom:3px;">
+              <span>Before (₹274k spent)</span>
+              <span style="color:#be123c;">55.5% in C02/C03</span>
+            </div>
+            <div style="height:12px; border-radius:999px; overflow:hidden; display:flex; background:#e2e8f0;">
+              <div style="width:55.5%; background:#f58982;"></div>
+              <div style="width:33.5%; background:#7d99ff;"></div>
+              <div style="width:11%; background:#cbd5e1;"></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:10.8px; font-weight:700; margin-top:7px; margin-bottom:3px;">
+              <span>New Plan (₹300k cap)</span>
+              <span style="color:#3730a3;">70% in Peer &amp; Rescue</span>
+            </div>
+            <div style="height:12px; border-radius:999px; overflow:hidden; display:flex; background:#e2e8f0;">
+              <div style="width:61.7%; background:#4f6ef7;"></div>
+              <div style="width:8.3%; background:#8aa4ff;"></div>
+              <div style="width:11.7%; background:#c7d2fe;"></div>
+              <div style="width:18.3%; background:#f58982;"></div>
+            </div>
+          </div>
+          <div style="background:#ffffff; border:1px solid #c7d2fe; border-radius:10px; padding:6px 9px; font-size:10.3px; line-height:1.36; color:#1f2937; margin-top:7px;">
+            <div><strong>Peer/Clubs (62%):</strong> C04 ₹75k + C05 ₹55k + C01 ₹55k = ₹185k</div>
+            <div><strong>Rescue &amp; Floor (20%):</strong> Nudges ₹25k + Search/Comm ₹35k</div>
+            <div><strong>Retargeting Cap (18%):</strong> Warm C02/C03 only = ₹55k</div>
+          </div>
+        </div>
+        <div style="background:#ffffff; border:1px solid #c7d2fe; border-radius:10px; height:96px; padding:4px 8px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+          <img src="assets/slide2_budget_spot.jpg" alt="Budget Allocation Flow" style="height:100%; width:100%; object-fit:contain;" />
+        </div>
+      </div>
+
+      <!-- Double Down + Image -->
+      <div class="soft-blue" style="display:flex; flex-direction:column; justify-content:space-between; gap:8px; background:#ffffff; border-color:#9db4ff; padding:12px 14px;">
+        <div>
+          <div class="box-kicker" style="margin-bottom:6px;">WHY WE BACK THESE THREE</div>
+          <ul class="pts" style="font-size:10.8px; line-height:1.36;">
+            <li><strong>Proven gate show-up:</strong> Clubs (C04/C07), referrals (C05), and reps (C01) convert <strong>75–86%</strong> of signups at ₹69–₹108/visitor.</li>
+            <li><strong>Fastest recovery:</strong> Reminding 575 confirmed no-shows and releasing 88 waitlisted slots lifts Day 1–2 attendance in days.</li>
+            <li><strong>High buyer intent:</strong> C01/C04/C05 drove <strong>1,027 brochure downloads</strong> and all 227 event questions before attending.</li>
+            <li><strong>Protected search floor:</strong> ₹35k keeps 78–83% Search &amp; Community demand converting steadily.</li>
+          </ul>
+        </div>
+        <div style="background:#ffffff; border:1px solid #dbe4ff; border-radius:10px; height:96px; padding:4px 8px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+          <img src="assets/slide2_squads_spot.jpg" alt="Friends Checking In Together" style="height:100%; width:100%; object-fit:contain;" />
+        </div>
+      </div>
+
+      <!-- Cut & Risks + Image -->
+      <div class="soft-coral" style="display:flex; flex-direction:column; justify-content:space-between; gap:8px; padding:12px 14px;">
+        <div>
+          <div class="box-kicker" style="margin-bottom:6px;">WHAT WE CUT &amp; WATCH OUT FOR</div>
+          <ul class="pts" style="font-size:10.8px; line-height:1.36;">
+            <li><strong>Killed cold ads:</strong> Broad C02 ads (₹93k) and flat C03 creator posts (₹59k) cost 3× more and drove <strong>160 of 229 opt-outs</strong>.</li>
+            <li><strong>No double payouts:</strong> Deduplicate <code>person_id</code> across #1 Club passes &amp; #2 Squad referrals so students aren't paid twice.</li>
+            <li><strong>Operational timing:</strong> Pass nudges (#3) need QR passes ready by Apr 10 and &lt;24h waitlist approvals.</li>
+            <li><strong>Venue check:</strong> Cap on-site walk-ins if Day 1 gate approaches 3,500 daily capacity.</li>
+          </ul>
+        </div>
+        <div style="background:#ffffff; border:1px solid #fecaca; border-radius:10px; height:96px; padding:4px 8px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+          <img src="assets/slide2_guardrails_spot.jpg" alt="Blocking Ad Waste & Guardrails" style="height:100%; width:100%; object-fit:contain;" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="bottom-ribbon"></div>
+</section>
+
+<!-- ==================== SLIDE 3: EARLY SIGNALS & COPILOT ==================== -->
+<section class="slide">
+  <div class="top-ribbon"></div>
+  <div class="header">
+    <div class="risa-logo">RISA</div>
+    <div class="nav-pill">
+      <span>1. Audience &amp; Goal</span>
+      <span>2. Five Bets</span>
+      <span class="active">3. Early Signals</span>
+    </div>
+    <div class="author-box">
+      <div class="author-name">Live Growth Center · Bengaluru</div>
+      <div class="author-sub">Challenge A: Attendee Growth · Slide 3 of 3</div>
+    </div>
+  </div>
+
+  <div class="title-block">
+    <div class="tracked-h1">HOW WE KNOW WHAT'S WORKING</div>
+    <div class="lead-sub">Clear 48–72 hour signals, firm numbers to scale, adjust, or stop each bet, and how our live dashboard + AI copilot turn evidence into tasks.</div>
+  </div>
+
+  <div class="body-area" style="gap:12px;">
+
+    <!-- GUARDRAILS TABLE CARD -->
+    <div class="card-blue" style="padding:18px 16px 12px 16px; display:flex; flex-direction:column; gap:7px;">
+      <span class="pill pill-blue">48–72 Hour Signals &amp; Decision Rules</span>
+
+      <div style="display:grid; grid-template-columns: 1.05fr 1.15fr 1.05fr 1.15fr 1.15fr 1.28fr; gap:10px; font-size:11px; font-weight:800; color:#4b5563; padding:0 8px;">
+        <span>Bet</span>
+        <span>Main Risk</span>
+        <span>Early Signal (48–72h)</span>
+        <span style="color:#065f46;">Scale Up (Green)</span>
+        <span style="color:#92400e;">Adjust (Yellow)</span>
+        <span style="color:#9f1239;">Stop / Cap (Red)</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1.05fr 1.15fr 1.05fr 1.15fr 1.15fr 1.28fr; gap:10px; align-items:center; background:#f8fafc; border-radius:10px; padding:7px 10px; font-size:10.8px; line-height:1.35;">
+        <strong>#1 Club Cohorts (C04)</strong>
+        <span>Leads download brochure, skip group reg.</span>
+        <span>≥4 group regs per club within 72h</span>
+        <span style="background:#dcfce7; color:#065f46; padding:5px 8px; border-radius:8px; font-weight:600;">≤₹90/vis &amp; ≥82% show-up → +₹20k</span>
+        <span style="background:#fef3c7; color:#78350f; padding:5px 8px; border-radius:8px;">65–81% → Add workshop seat perks</span>
+        <span style="background:#ffe4e6; color:#9f1239; padding:5px 8px; border-radius:8px;">&gt;₹140/vis after ₹10k → Pause weak clubs</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1.05fr 1.15fr 1.05fr 1.15fr 1.15fr 1.28fr; gap:10px; align-items:center; background:#f8fafc; border-radius:10px; padding:7px 10px; font-size:10.8px; line-height:1.35;">
+        <strong>#2 Squad Referrals (C05)</strong>
+        <span>Few finish 3 invites or fake signups appear.</span>
+        <span>≥25% share rate; ≥30% finish in 48h</span>
+        <span style="background:#dcfce7; color:#065f46; padding:5px 8px; border-radius:8px; font-weight:600;">≤₹80/vis &amp; ≥75% show-up → Raise cap</span>
+        <span style="background:#fef3c7; color:#78350f; padding:5px 8px; border-radius:8px;">&lt;30% finish → Lower 3 to 2 friends</span>
+        <span style="background:#ffe4e6; color:#9f1239; padding:5px 8px; border-radius:8px;">&gt;₹130/vis or &gt;5% dups → Freeze perk</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1.05fr 1.15fr 1.05fr 1.15fr 1.15fr 1.28fr; gap:10px; align-items:center; background:#f8fafc; border-radius:10px; padding:7px 10px; font-size:10.8px; line-height:1.35;">
+        <strong>#3 Pass Nudges &amp; Waitlist</strong>
+        <span>Too many messages spike opt-outs (&gt;5%).</span>
+        <span>≥65% QR opens; &lt;24h waitlist clear</span>
+        <span style="background:#dcfce7; color:#065f46; padding:5px 8px; border-radius:8px; font-weight:600;">+8 pt show-up lift → Send to everyone</span>
+        <span style="background:#fef3c7; color:#78350f; padding:5px 8px; border-radius:8px;">3–5% opt-outs → Cut to 1 SMS</span>
+        <span style="background:#ffe4e6; color:#9f1239; padding:5px 8px; border-radius:8px;">&gt;5% opt-out or 0 lift → Stop blasts</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1.05fr 1.15fr 1.05fr 1.15fr 1.15fr 1.28fr; gap:10px; align-items:center; background:#f8fafc; border-radius:10px; padding:7px 10px; font-size:10.8px; line-height:1.35;">
+        <strong>#4 Ambassadors (C01)</strong>
+        <span>Reps push low-intent signups who stay home.</span>
+        <span>Verified check-ins per active rep</span>
+        <span style="background:#dcfce7; color:#065f46; padding:5px 8px; border-radius:8px; font-weight:600;">≤₹110/vis &amp; ≥75% show-up → Bonus</span>
+        <span style="background:#fef3c7; color:#78350f; padding:5px 8px; border-radius:8px;">&gt;40% idle reps → Reassign codes</span>
+        <span style="background:#ffe4e6; color:#9f1239; padding:5px 8px; border-radius:8px;">&gt;₹160/vis or &lt;60% show-up → Freeze pay</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1.05fr 1.15fr 1.05fr 1.15fr 1.15fr 1.28fr; gap:10px; align-items:center; background:#fff4f3; border:1.2px solid #f7a49e; border-radius:10px; padding:7px 10px; font-size:10.8px; line-height:1.35;">
+        <strong style="color:#9f1239;">#5 Social &amp; Creators (C02/C03)</strong>
+        <span>High ad cost + 50% no-show wastes ₹152k.</span>
+        <span>48h form completion &amp; opt-out %</span>
+        <span style="background:#dcfce7; color:#065f46; padding:5px 8px; border-radius:8px;">Cold ads ONLY if ≤₹140/vis</span>
+        <span style="background:#fef3c7; color:#78350f; padding:5px 8px; border-radius:8px;">Warm retargeting only</span>
+        <span style="background:#dc2626; color:#ffffff; padding:5px 8px; border-radius:8px; font-weight:700;">TRIGGERED (&gt;₹250/vis) → Cap &amp; shift</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM: FULL GROWTH CENTER & COPILOT WORKFLOW -->
+    <div class="soft-blue" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:10px; padding:13px 16px;">
+      <div class="box-kicker" style="margin-bottom:0;">HOW OUR GROWTH CENTER &amp; AI COPILOT HELP US ACT</div>
+
+      <div style="display:grid; grid-template-columns: 1fr 18px 1fr 18px 1fr 18px 1fr; align-items:stretch; gap:4px; flex:1;">
+        <div style="background:#ffffff; border:1.2px solid #c7d2fe; border-radius:12px; padding:11px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:11.8px; font-weight:800; color:#4f6ef7;">1. Track Cleanly</div>
+            <p style="font-size:10.8px; color:#374151; margin-top:5px; line-height:1.4;">Pick any snapshot date in IST without future leakage. The backend deduplicates 26 retry rows, filters 60 staff/test profiles &amp; 80 invalid scans, and switches Jan vs. Mar plans automatically.</p>
+          </div>
+          <div style="font-size:10px; font-weight:700; color:#4f6ef7; background:#eef2ff; padding:4px 8px; border-radius:8px;">Proof: Mar 14 shows ₹240k launch plan</div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; color:#7d99ff;">→</div>
+
+        <div style="background:#ffffff; border:1.2px solid #c7d2fe; border-radius:12px; padding:11px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:11.8px; font-weight:800; color:#4f6ef7;">2. Spot Leaks Fast</div>
+            <p style="font-size:10.8px; color:#374151; margin-top:5px; line-height:1.4;">Channel rules flag <strong>C02 &amp; C03</strong> as <code>CAP / RESTRUCTURE</code> above ₹250/visitor, highlight 575 confirmed no-shows + 88 waitlisted slots, and mark C04/C05/C01 as <code>SCALE</code>.</p>
+          </div>
+          <div style="font-size:10px; font-weight:700; color:#9f1239; background:#ffe4e6; padding:4px 8px; border-radius:8px;">Alert: C02 ₹274/vis · C03 ₹337/vis</div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; color:#7d99ff;">→</div>
+
+        <div style="background:#ffffff; border:1.2px solid #c7d2fe; border-radius:12px; padding:11px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:11.8px; font-weight:800; color:#4f6ef7;">3. Test Before Spending</div>
+            <p style="font-size:10.8px; color:#374151; margin-top:5px; line-height:1.4;">Budget simulator and Gemini 2.5 Flash Copilot run live tool queries on edited budgets, separate observed facts from assumptions, and honestly refuse missing fields (venue cap, NPS, college names).</p>
+          </div>
+          <div style="font-size:10px; font-weight:700; color:#3730a3; background:#eef2ff; padding:4px 8px; border-radius:8px;">Tools: Next.js + Gemini + Supabase</div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; color:#7d99ff;">→</div>
+
+        <div style="background:#ffffff; border:1.2px solid #6ee7b7; border-radius:12px; padding:11px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:11.8px; font-weight:800; color:#0f766e;">4. Confirm &amp; Run</div>
+            <p style="font-size:10.8px; color:#374151; margin-top:5px; line-height:1.4;">When the Copilot spots a bottleneck, it drafts a task or budget shift with owner and due date, waits for your Confirm click, persists to storage, and updates projections live.</p>
+          </div>
+          <div style="font-size:10px; font-weight:700; color:#065f46; background:#dcfce7; padding:4px 8px; border-radius:8px;">Includes 1-click Reset Dataset button</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="bottom-ribbon"></div>
+</section>
+
+</body>
+</html>

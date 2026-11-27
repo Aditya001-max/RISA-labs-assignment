@@ -1,0 +1,16 @@
+# Environment & secrets (never commit!)
+.env
+.env.*
+!.env.example
+
+# Dependencies & build artifacts
+**/node_modules/
+**/.next/
+**/out/
+
+# OS, logs & temporary scripts/artifacts
+.DS_Store
+Thumbs.db
+*.log
+*_tmp.pdf
+**/scripts/assets/*.tmp

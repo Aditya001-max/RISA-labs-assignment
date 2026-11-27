@@ -1,0 +1,14 @@
+# Dependencies & build
+node_modules/
+.next/
+out/
+
+# Local environment secrets (never commit!)
+.env
+.env.local
+.env.*.local
+
+# OS & temp artifacts
+.DS_Store
+*.log
+scripts/assets/*.tmp
