@@ -3,7 +3,8 @@
 **Candidate:** Aditya Raj Kaushik  
 **Selected Challenge:** Challenge A — Attendee Growth *(Maximize actual verified external attendees)*  
 **Selected Tier-1 City:** Bengaluru  
-**Repository:** [github.com/Aditya001-max/RISA-labs-assignment](https://github.com/Aditya001-max/RISA-labs-assignment)
+**Live App URL:** `<PASTE_YOUR_VERCEL_URL_HERE>` *(deploy `growth-center/` from GitHub)*  
+**GitHub Repository:** [github.com/Aditya001-max/RISA-labs-assignment](https://github.com/Aditya001-max/RISA-labs-assignment)
 
 > [!IMPORTANT]
 > **Evaluator Note — AI Assistant & Gemini API Key Behavior:**
@@ -56,7 +57,30 @@ Per the source workbook's `Read me` and `Field guide` tabs, [`growth-center/src/
 
 ---
 
-## 4. Quantitative Funnel Math & Channel Unit Economics
+## 4. Research, Planning Assumptions & RICE Prioritization Framework
+
+### City & Audience Research (Bengaluru Cluster)
+- **Tier-1 Selection Rationale:** Bengaluru concentrates `100+` engineering, design, and undergraduate campuses (`RVCE`, `PES`, `BMS`, `Christ`, `IISc`, `IIIT-B`) connected along Namma Metro corridors, minimizing weekend travel friction for a 2-day fest (`Apr 12–13`).
+- **Observed Demand & Intent Signals:** Out of `3,625` identified external people, peer/high-intent channels (`C01`, `C04`, `C05`) generated **`1,027` brochure downloads** and **`227` pre-event questions**—proving students evaluate schedule/workshop utility before showing up. Meanwhile, `C02` (Paid Social) + `C03` (Creators) consumed **`55.5%` (`₹152,000`)** of actual spend (`₹274,000`), drove **`160` of `229` opt-outs**, and suffered **`~40–41%` confirmed no-show rates**.
+
+### Explicit Planning Assumptions *(Separated from Observed Data)*
+1. **Modeled Physical Venue Cap (Assumption):** `3,500 visitors/day` / `4,500 2-day unique` ceiling — not present in `Attendee Dataset.xlsx`; explicitly bounded so our `2,750` (Base) and `3,350` (Stretch) projections remain operationally feasible.
+2. **Budget Shift Linearity (Assumption):** Marginal ROI models assume historical average `₹/visitor` scales linearly across moderate shifts (`₹10k–₹60k`) before saturation; live 48–72h guardrails monitor diminishing returns.
+3. **Recovery Yield (Assumption):** Automated T-24h WhatsApp QR pass reminders + instant approval of `88` waitlisted registrants are modeled to recover `+240` confirmed/waitlisted visitors at low marginal cost (`₹25,000`).
+
+### RICE Prioritization (`Reach × Impact × Confidence ÷ Effort`, `₹300,000` Cap)
+
+| Rank | Strategy Bet | Budget | Owner | RICE Score | Decision | Modeled Lift |
+|---:|---|---:|---|---:|---|---|
+| **1** | **College Club Cohort Passes (`C04`)** | ₹75,000 | Meera Iyer | **9.2** | Double Down | **+420 visitors** |
+| **2** | **Two-Sided Squad Referral Loop (`C05`)** | ₹55,000 | Dev Malhotra | **8.6** | Double Down | **+310 visitors** |
+| **3** | **T-24h Pass Nudges & Waitlist Rescue** | ₹25,000 | Meera Iyer | **8.4** | Double Down | **+240 visitors** |
+| **4** | **Campus Rep Check-in Bounties (`C01`)** | ₹55,000 | Meera Iyer | **6.8** | Optimize | Gate-verified bonuses |
+| **5** | **Paid Social / Creators (`C02` / `C03`)** | ₹55,000 cap | Arjun / Nisha | **3.1** | Cap / Restructure | Retargeting only (floor `C06/C07`: `₹35k`) |
+
+---
+
+## 5. Quantitative Funnel Math & Channel Unit Economics
 
 | Metric | Launch Plan (`15 Jan`) | Revised Plan (`15 Mar`) | Actual (Deduplicated External) | Gap vs. Revised |
 |---|---:|---:|---:|---:|
@@ -77,7 +101,7 @@ Per the source workbook's `Read me` and `Field guide` tabs, [`growth-center/src/
 
 ---
 
-## 5. Tech Stack & Free-Tier Integrations
+## 6. Tech Stack & Free-Tier Integrations
 
 | Component | Tier / Stack | Details |
 |---|---|---|
@@ -88,7 +112,7 @@ Per the source workbook's `Read me` and `Field guide` tabs, [`growth-center/src/
 
 ---
 
-## 6. Local Setup & Vercel Deployment Guide
+## 7. Local Setup & Vercel Deployment Guide
 
 ### Run Locally
 ```bash
@@ -120,7 +144,7 @@ Open `http://localhost:3000`.
 
 ---
 
-## 7. Evaluator QA Checklist & Known Limitations
+## 8. Evaluator QA Checklist & Known Limitations
 
 ### Verification Prompts & Flows to Test
 1. **Mutation & Persistence:** Open **Execution**, change `C04` budget or click `+₹5k Spend`, click **Save**, and hard-refresh the page — updated spend and projected visitors persist across reloads. Use **Settings → Reset Dataset to Original** to restore baseline metrics cleanly.
