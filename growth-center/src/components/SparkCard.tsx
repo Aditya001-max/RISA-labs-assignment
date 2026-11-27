@@ -14,11 +14,18 @@ interface SparkCardProps {
   onClick?: () => void;
 }
 
-const TONE_MAP = {
-  blue: 'bg-[#EAF1FF] text-[#1D63FF]',
-  green: 'bg-emerald-50 text-emerald-700',
-  amber: 'bg-amber-50 text-amber-700',
-  rose: 'bg-rose-50 text-rose-700',
+const DOT_TONES = {
+  blue: 'bg-[#2563EB]',
+  green: 'bg-emerald-600',
+  amber: 'bg-amber-500',
+  rose: 'bg-rose-600',
+};
+
+const TEXT_TONES = {
+  blue: 'text-[#2563EB]',
+  green: 'text-emerald-700',
+  amber: 'text-amber-700',
+  rose: 'text-rose-700',
 };
 
 export function SparkCard({
@@ -32,62 +39,52 @@ export function SparkCard({
   onClick,
 }: SparkCardProps) {
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
-      className={`bento-card flex flex-col justify-between p-4 transition ${
-        onClick ? 'cursor-pointer hover:-translate-y-0.5 hover:border-[#C7D7F2]' : ''
-      }`}
+      className="surface-card surface-card-interactive group flex w-full flex-col justify-between p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
     >
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex w-full items-start justify-between gap-2">
         <div>
-          <p className="text-xs font-semibold text-[#0F1E36]">{title}</p>
-          <p className="mt-0.5 text-[11px] text-[#8395AE]">{subtitle}</p>
+          <p className="text-[13px] font-medium text-[#737373]">{title}</p>
+          <p className="mt-0.5 text-[11px] text-[#A3A3A3]">{subtitle}</p>
         </div>
-        <span
-          className={`inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F8FAFD] text-[#526581] border border-[#E6EDF6]`}
-        >
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </span>
+        <ArrowUpRight className="h-4 w-4 shrink-0 text-[#A3A3A3] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#171717]" />
       </div>
 
-      <div className="mt-4 flex items-end justify-between gap-3">
+      <div className="mt-5 flex w-full items-end justify-between gap-3">
+        <p className="text-[28px] font-semibold leading-none tracking-tight text-[#171717] tabular-nums">
+          {value}
+        </p>
+
         {variant === 'bars' ? (
-          <div className="flex h-9 items-end gap-1">
+          <div className="flex h-7 items-end gap-[3px]" aria-hidden="true">
             {bars.map((h, i) => (
               <span
                 key={i}
-                style={{ height: `${Math.max(18, Math.min(100, h))}%` }}
-                className={`w-1.5 rounded-full ${
-                  i >= bars.length - 3 ? 'bg-[#1D63FF]' : 'bg-[#DCE7F7]'
-                }`}
+                style={{ height: `${Math.max(20, Math.min(100, h))}%` }}
+                className={`w-1 rounded-full transition-colors ${i >= bars.length - 3 ? 'bg-[#2563EB]' : 'bg-[#EAEAEA]'
+                  }`}
               />
             ))}
           </div>
         ) : (
-          <svg viewBox="0 0 90 32" className="h-8 w-24">
+          <svg viewBox="0 0 80 28" className="h-7 w-20 shrink-0" aria-hidden="true">
             <path
-              d="M2,24 Q16,10 28,20 T54,13 T88,8"
+              d="M2,22 Q16,10 28,18 T52,12 T78,6"
               fill="none"
-              stroke="#1D63FF"
-              strokeWidth="2.2"
+              stroke="#2563EB"
+              strokeWidth="1.8"
               strokeLinecap="round"
             />
           </svg>
         )}
-
-        <div className="text-right">
-          <div className="rounded-xl bg-[#F8FAFD] px-2.5 py-1.5 border border-[#E6EDF6]">
-            <p className="text-lg font-bold leading-none text-[#0F1E36] tabular-nums">{value}</p>
-          </div>
-        </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between">
-        <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${TONE_MAP[pillTone]}`}>
-          {pillText}
-        </span>
+      <div className="mt-4 flex items-center gap-1.5 border-t border-[#EAEAEA] pt-3">
+        <span className={`h-1.5 w-1.5 rounded-full ${DOT_TONES[pillTone]}`} aria-hidden="true" />
+        <span className={`text-[12px] font-medium ${TEXT_TONES[pillTone]}`}>{pillText}</span>
       </div>
-    </div>
+    </button>
   );
 }
-

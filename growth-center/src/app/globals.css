@@ -2,38 +2,115 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #f4f7fb;
-  --bg-surface: #ffffff;
-  --bg-surface-soft: #f8fafd;
-  --border-hairline: #e6edf6;
-  --ink-primary: #0f1e36;
-  --ink-secondary: #526581;
-  --ink-muted: #8395ae;
-  --accent-cobalt: #1d63ff;
-  --accent-cobalt-deep: #1346c2;
-  --accent-sky-soft: #eaf1ff;
+  --bg-main: #ffffff;
+  --bg-secondary: #f7f7f5;
+  --bg-hover: #f2f2ef;
+  --text-primary: #171717;
+  --text-secondary: #737373;
+  --text-muted: #a3a3a3;
+  --border-subtle: #eaeaea;
+  --border-strong: #d4d4d4;
+  --accent-primary: #2563eb;
+  --accent-soft: #eff6ff;
 }
 
 body {
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
-  font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.bento-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: 1.5rem;
-  box-shadow: 0 10px 30px -12px rgba(15, 30, 54, 0.06);
-}
-
-.cobalt-hero-card {
-  background: linear-gradient(135deg, #1d63ff 0%, #1346c2 100%);
-  border-radius: 1.5rem;
-  box-shadow: 0 18px 36px -14px rgba(29, 99, 255, 0.42);
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Primary elevated card — Stripe / Linear crisp border + feather shadow */
+.surface-card {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(23, 23, 23, 0.03), 0 8px 24px -12px rgba(23, 23, 23, 0.06);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 6px rgba(23, 23, 23, 0.04), 0 12px 28px -12px rgba(23, 23, 23, 0.09);
+}
+
+/* Secondary calm surface — Notion / Apple off-white */
+.surface-muted {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+}
+
+/* Subtle section / tab transition */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Floating Assistant panel reveal */
+@keyframes assistantReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-assistant-in {
+  animation: assistantReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-assistant-in {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle hairline scrollbars inside long lists & chat only */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #e5e5e5;
+  border-radius: 9999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #d4d4d4;
 }

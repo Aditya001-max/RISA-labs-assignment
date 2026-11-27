@@ -20,23 +20,26 @@ export function DonutCard({ title, totalLabel, totalValue, segments }: DonutCard
     1,
     segments.reduce((acc, s) => acc + s.value, 0)
   );
-  const radius = 42;
+  const radius = 44;
   const circumference = 2 * Math.PI * radius;
   let offset = 0;
 
   return (
-    <div className="bento-card flex flex-col justify-between p-5">
-      <h3 className="text-sm font-bold text-[#0F1E36]">{title}</h3>
+    <div className="surface-card flex h-full flex-col justify-between p-6">
+      <div>
+        <h3 className="text-[15px] font-semibold tracking-tight text-[#171717]">{title}</h3>
+        <p className="mt-0.5 text-xs text-[#737373]">Verified gate attribution share</p>
+      </div>
 
-      <div className="my-3 flex items-center justify-center">
-        <svg viewBox="0 0 120 120" className="h-32 w-32 -rotate-90">
+      <div className="my-5 flex items-center justify-center">
+        <svg viewBox="0 0 120 120" className="h-36 w-36 -rotate-90">
           <circle
             cx="60"
             cy="60"
             r={radius}
             fill="none"
-            stroke="#EEF3FA"
-            strokeWidth="12"
+            stroke="#F2F2EF"
+            strokeWidth="10"
           />
           {segments.map((seg) => {
             const dash = (seg.value / sum) * circumference;
@@ -48,10 +51,10 @@ export function DonutCard({ title, totalLabel, totalValue, segments }: DonutCard
                 r={radius}
                 fill="none"
                 stroke={seg.color}
-                strokeWidth="12"
+                strokeWidth="10"
                 strokeDasharray={`${dash} ${circumference - dash}`}
                 strokeDashoffset={-offset}
-                strokeLinecap="round"
+                strokeLinecap="butt"
               />
             );
             offset += dash;
@@ -62,15 +65,15 @@ export function DonutCard({ title, totalLabel, totalValue, segments }: DonutCard
               x="60"
               y="54"
               textAnchor="middle"
-              className="fill-[#8395AE] text-[9px] font-medium"
+              className="fill-[#737373] text-[9px] font-medium"
             >
               {totalLabel}
             </text>
             <text
               x="60"
-              y="70"
+              y="71"
               textAnchor="middle"
-              className="fill-[#0F1E36] text-[15px] font-bold tabular-nums"
+              className="fill-[#171717] text-[15px] font-semibold tabular-nums"
             >
               {totalValue.toLocaleString('en-IN')}
             </text>
@@ -78,20 +81,20 @@ export function DonutCard({ title, totalLabel, totalValue, segments }: DonutCard
         </svg>
       </div>
 
-      <div className="space-y-1.5 text-xs">
+      <div className="space-y-2.5 border-t border-[#EAEAEA] pt-4 text-xs">
         {segments.map((seg) => {
           const pct = Math.round((seg.value / sum) * 100);
           return (
-            <div key={seg.label} className="flex items-center justify-between">
-              <span className="flex items-center gap-2 text-[#526581]">
+            <div key={seg.label} className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2 text-[#525252]">
                 <span
-                  className="inline-block h-2.5 w-2.5 rounded-full"
+                  className="inline-block h-2 w-2 shrink-0 rounded-full"
                   style={{ backgroundColor: seg.color }}
                 />
-                {seg.label}
+                <span className="truncate">{seg.label}</span>
               </span>
-              <span className="font-semibold text-[#0F1E36] tabular-nums">
-                {pct}% ({seg.value.toLocaleString('en-IN')})
+              <span className="shrink-0 font-medium text-[#171717] tabular-nums">
+                {pct}% · {seg.value.toLocaleString('en-IN')}
               </span>
             </div>
           );
@@ -100,4 +103,3 @@ export function DonutCard({ title, totalLabel, totalValue, segments }: DonutCard
     </div>
   );
 }
-
