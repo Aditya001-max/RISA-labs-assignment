@@ -1,51 +1,58 @@
 # CampusFest 2025 — Attendee Growth Strategy & Growth Center (`Challenge A`)
 
-**Selected Challenge:** Challenge A — Attendee Growth (Maximize actual verified external attendees)  
-**Selected Tier 1 City:** Bengaluru  
+**Candidate:** Aditya Raj Kaushik  
+**Selected Challenge:** Challenge A — Attendee Growth *(Maximize actual verified external attendees)*  
+**Selected Tier-1 City:** Bengaluru  
+**Repository:** [github.com/Aditya001-max/RISA-labs-assignment](https://github.com/Aditya001-max/RISA-labs-assignment)
 
-## Deliverables Included
-1. **Three-Slide Strategy PDF:** [`RISA_Growth_APM_Attendee_Strategy.pdf`](./RISA_Growth_APM_Attendee_Strategy.pdf)
-2. **Working Growth Center Web App:** [`./growth-center`](./growth-center) (Next.js + TypeScript + Supabase/File Persistence + Google AI Studio Gemini Copilot)
-3. **Design System Rulebook:** [`DESIGN.md`](./DESIGN.md) — Soothing Ice-Blue Bento Design System extracted from minimalist visual references and implemented in the web app.
-4. **This `README.md`** covering research, data hygiene, calculations, prioritization framework, tools & plans used, setup instructions, testing, and limitations.
-
----
-
-## 1. Tools, Plans, Sources & What Was Reused / Modified / Verified
-
-Per the assignment's **Suggested Starting Points and Tools**, every tool below was evaluated/integrated on its **Free Tier**:
-
-| Tool / Library | Plan Used | Source / Role in Project | What Was Built, Modified & Verified |
-|---|---|---|---|
-| **Google AI Studio (Gemini 2.5 Flash)** | Free Tier | [aistudio.google.com](https://aistudio.google.com/) — Powers the embedded AI Growth Copilot via REST function calling. | Built [`src/lib/copilot.ts`](./growth-center/src/lib/copilot.ts) with 8 typed live-store tools (`get_funnel_snapshot`, `get_campaign_breakdown`, `get_dropoff_diagnostics`, `get_tasks`, `simulate_budget_reallocation`, `propose_task_creation`, `propose_budget_update`, `check_missing_data`), plus a deterministic local fallback engine when no API key is set. Verified tool-calling, missing-data refusal, and task confirmation loops. |
-| **Supabase (Postgres)** | Free Tier | [supabase.com](https://supabase.com/) — Optional cloud database persistence across deployments. | Created [`supabase/schema.sql`](./growth-center/supabase/schema.sql) and [`src/lib/supabase.ts`](./growth-center/src/lib/supabase.ts). Modified [`src/lib/store.ts`](./growth-center/src/lib/store.ts) so setting `NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` persists live mutations in Postgres, with seamless local `data/store.json` + `/tmp` fallback. |
-| **VS Code** | Free | [code.visualstudio.com](https://code.visualstudio.com/) — Primary code editor, TypeScript diagnostics, and workspace management. | Authored and edited all Next.js TypeScript modules, API routes, and Python data/PDF scripts directly in the workspace. |
-| **Vercel** | Free Hobby Tier | [vercel.com](https://vercel.com/) — Production deployment target for the Next.js App Router app. | Configured [`next.config.ts`](./growth-center/next.config.ts) and `/tmp` serverless persistence fallback; verified clean production build (`next build`). |
-| **Lovable (Workflow Reference)** | Free Tier | [lovable.dev](https://lovable.dev/) — Prompt-driven UI prototyping inspiration. | Instead of relying on an uneditable hosted prototype, we translated the rapid bento-app workflow into a full-stack Next.js codebase in VS Code governed by [`DESIGN.md`](./DESIGN.md), giving us full control over deduplication, point-in-time queries, and Gemini tool calling. |
-| **Open-Source Libraries** | MIT / BSD | Next.js 15, React 19, Tailwind CSS v4, Lucide Icons, Python (`pandas`, `openpyxl`, `reportlab`). | No external chart wrapper bugs—built custom responsive SVG visualizations ([`ArcGauge.tsx`](./growth-center/src/components/ArcGauge.tsx), [`SparkCard.tsx`](./growth-center/src/components/SparkCard.tsx), [`TrendChart.tsx`](./growth-center/src/components/TrendChart.tsx)) per `DESIGN.md`. |
+> [!IMPORTANT]
+> **Evaluator Note — AI Assistant & Gemini API Key Behavior:**
+> The deployed application uses `GEMINI_API_KEY` (`gemini-2.5-flash` via Google AI Studio) to power **AI Assistant** function calling.
+> - **Automatic Resilient Fallback:** If the server-side `GEMINI_API_KEY` is missing, rate-limited, expired, or fails for any reason, `/api/chat` **never breaks**—it automatically falls back to the built-in **Grounded Local Tool Engine**, executing the same 8 deterministic analytics tools directly against live Supabase/store data and noting the fallback transparently.
+> - **Bring Your Own Gemini Key (No Redeploy Needed):** To test live **Gemini 2.5 Flash** function calling with your own key at any time, click the **Settings (`sliders` icon)** in the top navigation bar (or **Gemini Key** inside the mobile menu) → **Connect Gemini Key**, paste a free Google AI Studio key (`AIza...` kept in browser memory only), and click **Talk to Assistant**.
 
 ---
 
-## 2. Design System (`DESIGN.md`) — Where Patterns Are Used in the Web App
+## 1. Deliverables Included
 
-Our UI implements the calm, ice-blue bento minimalism defined in [`DESIGN.md`](./DESIGN.md):
-- **Ice-Mist Canvas & Hairline Bento Cards (`#F4F7FB` / `#FFFFFF` / `#E6EDF6`):** Applied globally across [`globals.css`](./growth-center/src/app/globals.css) and all dashboard views to keep high-density funnel data airy and soothing.
-- **Floating Pill Header & Navigation (`#1D63FF`):** Applied in the sticky header ([`page.tsx`](./growth-center/src/app/page.tsx)) with pill tab switchers (`Overview`, `Diagnose`, `Execution`, `Guardrails`), `As-Of` date capsule, and circular icon buttons.
-- **Semi-Circular Radial Tick Gauge (`ArcGauge.tsx`):** Applied in **Overview (Hero Left)** to track `Unique External Visitors` (`2,050`) against the active Target Plan (`2,200`).
-- **Cobalt Feature Card with 2×2 Glass Tiles:** Applied in **Overview (Hero Right)** to surface `Projected Visitors` alongside Day 1 (`1,430`), Day 2 (`1,345`), Registered Visitors (`1,925`), and Walk-ins (`125`).
-- **Mini Equalizer / Sparkline KPI Tiles (`SparkCard.tsx`):** Applied across the 4-up KPI row (`External Registrations`, `Spend vs. Budget`, `Blended Cost/Visitor`, `Confirmed No-Shows`).
-- **Soft Gradient Area Spline & Pill Bars (`TrendChart.tsx`):** Applied in **Overview** for daily registration velocity and Day 1/2 check-in spikes.
-- **Frosted Copilot Sidebar (`CopilotPanel.tsx`):** Persistent right-hand column with prompt pills, tool-call badges, and inline confirmation cards.
+| Deliverable | Path | Purpose |
+|---|---|---|
+| **3-Slide Strategy Deck (PDF)** | [`RISA_Growth_APM_Attendee_Strategy.pdf`](./RISA_Growth_APM_Attendee_Strategy.pdf) | Executive strategy for Bengaluru: root-cause diagnosis, funnel math (`2,050` → `2,750` Base / `3,350` Stretch), 5 RICE-prioritized growth bets, ₹300k budget reallocation, and 48–72h operational guardrails. |
+| **Growth Center Web App** | [`growth-center/`](./growth-center) | Full-stack Next.js 15 + TypeScript + Supabase Postgres + Gemini 2.5 Flash analytics dashboard, Channel Diagnostics, Budget Reallocation Simulator, Execution Manager, Decision Guardrails, and on-demand floating **AI Assistant**. |
+| **Source Datasets** | [`Datasets/`](./Datasets) | Original `Attendee Dataset.xlsx` (transformed via Python into [`growth-center/data/seed.json`](./growth-center/data/seed.json)). |
+
+---
+
+## 2. Application Architecture & UI/UX Overview
+
+The Growth Center (`growth-center/`) follows an Apple / Linear / Stripe-inspired minimalist interface built on a crisp neutral system (`#FFFFFF` canvas, `#F7F7F5` secondary surface, `#171717` / `#737373` hierarchy, `#EAEAEA` borders, and a restrained `#2563EB` accent):
+
+- **Overview:** Executive progress hero (`ArcGauge` tracking verified visitors vs. active plan goal + projected visitors + Day 1 / Day 2 / Walk-in split), 4 KPI summary cards (`SparkCard`), 6-stage deduplicated Conversion Funnel, interactive Campaign Velocity chart (`Registrations`, `Gate Check-ins`, `Daily Spend` with milestone `As-Of Date` scrubber), Visitor Mix breakdown (`DonutCard`), and Data Hygiene Audit.
+- **Channels (`Diagnose`):** Searchable and verdict-filtered channel unit-economics table (`SCALE`, `WATCH`, `CAP / RESTRUCTURE`, `STOP`), expandable row inspection drawer with 1-click task creation, and interactive **Budget Reallocation Simulator** (preset INR shifts + custom amount modeling forgone/gained visitors and applying shifts directly to plan).
+- **Execution (`Manage`):** Persistent campaign budget & status controls (`+₹5k Spend` test action, inline budget edits, collapsible `+ New Campaign` form) paired with an Action Items task board (`All` / `Open` / `Done` filter, 1-click status cycling, task creation/deletion).
+- **Guardrails:** The 5 RICE-ranked bets wired dynamically to live `₹/visitor` and `Reg → Vis %` metrics alongside pre-committed **Scale**, **Change / Pivot**, and **Stop / Cap** thresholds.
+- **On-Demand Floating AI Assistant:**
+  - Stays **closed on initial page load** so it never obstructs browsing.
+  - Opens cleanly via the **`Talk to Assistant`** navigation trigger into a floating bottom-right desktop panel (`400px`) or responsive mobile bottom-sheet (`86dvh` with safe-area padding).
+  - Supports **Minimize**, **Close**, **`Escape`**, **click-outside**, suggested starter prompts, proper Markdown rendering (`MarkdownText.tsx`), **Copy response**, and interactive **Confirm & Apply** cards for AI-proposed tasks and budget updates.
 
 ---
 
 ## 3. Data Hygiene & Source Integrity Rules (`Attendee Dataset.xlsx`)
 
-Per the source `Read me` and `Field guide` sheets, [`src/lib/analytics.ts`](./growth-center/src/lib/analytics.ts) enforces:
-1. **ID Deduplication (Import Retries):** `Daily Marketing` (483 → **481**), `Registration History` (5,911 → **5,907**), `Check-ins` (3,390 → **3,370**).
-2. **External Population Filtering:** `People` (3,685 → **3,625 `external`**, excluding 40 `internal`, 10 `staff`, 10 `test`); `Registrations` (2,840 → **2,800 `external`**).
-3. **Verified Attendance Filtering:** Only `person_type === 'external' && result === 'admitted' && verification === 'verified'` counts (**3,250 check-ins** from **2,050 unique external visitors** = `1,925` registered + `125` walk-ins; excludes 50 `denied` and 30 `pending`/`unverified`).
-4. **Point-in-Time Snapshot Isolation (`Asia/Kolkata` +05:30):** Selecting any `As-Of Date` filters records to `<= T 23:59:59+05:30` and resolves `Targets` (`2025-01-15` launch vs. `2025-03-15` revised plan) and `Registration History` to their latest eligible version without future leakage.
+Per the source workbook's `Read me` and `Field guide` tabs, [`growth-center/src/lib/analytics.ts`](./growth-center/src/lib/analytics.ts) enforces strict hygiene before computing any metric:
+
+1. **ID Deduplication (Import Retries):**
+   - `Daily Marketing`: `483` → **`481`** unique rows (`2` duplicates removed)
+   - `Registration History`: `5,911` → **`5,907`** rows (`4` duplicates removed)
+   - `Check-ins`: `3,390` → **`3,370`** rows (`20` duplicates removed)
+2. **External Population Filtering:**
+   - `People`: `3,685` → **`3,625 external`** (excludes `40` internal, `10` staff, `10` test profiles)
+   - `Registrations`: `2,840` → **`2,800 external`** (`40` non-external registrations excluded)
+3. **Verified Attendance Filtering:**
+   - Only `person_type === 'external' && result === 'admitted' && verification === 'verified'` qualifies: **`3,250` valid gate scans** representing **`2,050` unique external visitors** (`1,925` registered attendees + `125` walk-ins), excluding `120` denied/unverified check-ins (`50` denied + `30` pending/unverified + non-external scans).
+4. **Point-in-Time Snapshot Isolation (`Asia/Kolkata`, IST `+05:30`):**
+   - Selecting any **`As-Of Date`** filters every table strictly to `<= T 23:59:59+05:30` and resolves `Targets` (`2025-01-15` Launch Plan vs. `2025-03-15` Revised Plan) and `Registration History` to their latest eligible snapshot without future leakage.
 
 ---
 
@@ -58,50 +65,70 @@ Per the source `Read me` and `Field guide` sheets, [`src/lib/analytics.ts`](./gr
 | External Registrations | 2,800 | 3,200 | **2,800** (`2,500` conf, `183` canc, `88` wait, `29` int) | -400 (Missed) |
 | Unique External Visitors | 1,800 | 2,200 | **2,050** (`1,925` reg + `125` walk-in) | -150 (Missed) |
 
-| ID | Campaign | Spend | Ext. Regs | Visitors | Cost/Visitor | Reg → Visitor |
-|---|---|---:|---:|---:|---:|---:|
-| `C01` | Campus Ambassadors | ₹42,000 | 520 | 390 | ₹107.7 | 75.0% |
-| `C02` | Paid Social | ₹93,000 | 680 | 340 | **₹273.5** | **50.0%** |
-| `C03` | Creator Partners | ₹59,000 | 350 | 175 | **₹337.1** | **50.0%** |
-| `C04` | College Partnerships | ₹31,000 | 450 | 385 | ₹80.5 | **85.6%** |
-| `C05` | Student Referrals | ₹19,000 | 350 | 275 | ₹69.1 | 78.6% |
-| `C06` | Organic Search | ₹14,000 | 250 | 195 | ₹71.8 | 78.0% |
-| `C07` | Community Groups | ₹16,000 | 200 | 165 | ₹97.0 | 82.5% |
-
-- **Prioritization Framework (RICE):** Double down on `#1 College Club Cohort Passes (C04, RICE 9.2)`, `#2 Two-Sided Squad Referrals (C05, RICE 8.6)`, and `#3 T-24h Pass Nudges & Waitlist Rescue (RICE 8.4)`; optimize `#4 Ambassador Check-In Bounties (C01, RICE 6.8)`; cap/kill cold spend in `#5 Paid Social & Creators (C02/C03, RICE 3.1)`.
+| ID | Campaign | Spend | Ext. Regs | Visitors | Cost/Visitor | Reg → Visitor | Automated Verdict |
+|---|---|---:|---:|---:|---:|---:|---|
+| `C01` | Campus Ambassadors | ₹42,000 | 520 | 390 | ₹107.7 | 75.0% | `SCALE` |
+| `C02` | Paid Social | ₹93,000 | 680 | 340 | **₹273.5** | **50.0%** | `CAP / RESTRUCTURE` |
+| `C03` | Creator Partners | ₹59,000 | 350 | 175 | **₹337.1** | **50.0%** | `CAP / RESTRUCTURE` |
+| `C04` | College Partnerships | ₹31,000 | 450 | 385 | ₹80.5 | **85.6%** | `SCALE` |
+| `C05` | Student Referrals | ₹19,000 | 350 | 275 | ₹69.1 | 78.6% | `SCALE` |
+| `C06` | Organic Search | ₹14,000 | 250 | 195 | ₹71.8 | 78.0% | `SCALE` |
+| `C07` | Community Groups | ₹16,000 | 200 | 165 | ₹97.0 | 82.5% | `SCALE` |
 
 ---
 
-## 5. Setup & Deployment Instructions
+## 5. Tech Stack & Free-Tier Integrations
+
+| Component | Tier / Stack | Details |
+|---|---|---|
+| **Frontend & API** | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Lucide Icons | Custom SVG data visualizations (`ArcGauge`, `SparkCard`, `DonutCard`, `TrendChart`) and REST endpoints under `growth-center/src/app/api/`. |
+| **Database Persistence** | Supabase Postgres (Free Tier) + Local Fallback | Schema & grants in [`growth-center/supabase/schema.sql`](./growth-center/supabase/schema.sql); server client in [`growth-center/src/lib/supabase.ts`](./growth-center/src/lib/supabase.ts) & [`store.ts`](./growth-center/src/lib/store.ts) with automatic `data/store.json` + `/tmp` fallback when unconfigured. |
+| **AI Copilot** | Google AI Studio (`gemini-2.5-flash`) + Grounded Tool Engine | 8 declared tools (`get_funnel_snapshot`, `get_campaign_breakdown`, `get_dropoff_diagnostics`, `get_tasks`, `simulate_budget_reallocation`, `propose_task_creation`, `propose_budget_update`, `check_missing_data`) in [`copilot.ts`](./growth-center/src/lib/copilot.ts). |
+| **Hosting** | Vercel Hobby Tier | Configured for deployment with **Root Directory = `growth-center`**. |
+
+---
+
+## 6. Local Setup & Vercel Deployment Guide
 
 ### Run Locally
 ```bash
-cd "growth-center"
+cd growth-center
 npm install
-# Optional: copy .env.example to .env.local and add GEMINI_API_KEY and/or Supabase keys
+cp .env.example .env.local
+# Edit .env.local to set GEMINI_API_KEY and Supabase variables (optional; runs locally even without keys)
 npm run dev
 ```
 Open `http://localhost:3000`.
 
-### Connect Supabase (Optional Cloud Persistence)
-1. Create a free Supabase project and run [`growth-center/supabase/schema.sql`](./growth-center/supabase/schema.sql) in the SQL Editor.
-2. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` to `.env.local` (or Vercel Environment Variables).
+### Environment Variables (`growth-center/.env.example`)
+| Variable | Required? | Purpose |
+|---|---|---|
+| `GEMINI_API_KEY` | Recommended *(fallback built-in)* | Google AI Studio key for live Gemini 2.5 Flash tool calling. |
+| `GEMINI_MODEL` | Optional | Defaults to `gemini-2.5-flash`. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Recommended *(local fallback built-in)* | Supabase Project URL (`https://<ref>.supabase.co`). |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Recommended | Supabase anon / publishable key. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Recommended | Server-only Postgres `service_role` secret key (never exposed to browser). |
+
+### Supabase Setup
+1. Open the SQL Editor in your Supabase project and run [`growth-center/supabase/schema.sql`](./growth-center/supabase/schema.sql) (creates `growth_store` table + role grants).
+2. Set the three Supabase env vars in `.env.local` (or Vercel). On first request, the app seeds `growth_store` automatically from `data/seed.json`.
 
 ### Deploy to Vercel
-1. Push the repository to GitHub (or deploy `growth-center/` directly via `npx vercel`).
-2. Add `GEMINI_API_KEY` (and optional Supabase env vars) in Vercel Project Settings.
+1. Import [`Aditya001-max/RISA-labs-assignment`](https://github.com/Aditya001-max/RISA-labs-assignment) in Vercel.
+2. Set **Root Directory** to `growth-center` (Framework Preset: **Next.js**).
+3. Add the Environment Variables above in **Project Settings → Environment Variables** and deploy.
 
 ---
 
-## 6. Testing & Known Limitations
+## 7. Evaluator QA Checklist & Known Limitations
 
-### Evaluator Verification Prompts
-1. **Mutation & Persistence:** In **Execution**, adjust `C02` budget or click `+₹5k Spend`, save, and refresh—KPIs & projections update persistently. Click the circular **Reset** icon in the header to restore the original dataset.
-2. **Time-Travel Integrity:** Set **As-Of** to `2025-03-14` → target switches to `Attendee launch plan` (`1,800` visitors / `₹240k`) with `0` April check-ins leaked.
-3. **Copilot Diagnosis & Follow-Up:** Ask `"Diagnose bottlenecks and confirmed no-shows"` (`575` no-shows, `23.0%`, `88` waitlisted).
-4. **Copilot Insight-to-Action:** Ask `"Create a task for C02 Paid Social"` → renders an interactive confirmation card before writing to the Execution Manager.
-5. **Copilot Refusal Test:** Ask `"What is our venue capacity limit?"` → explicitly states the field is missing from the dataset.
+### Verification Prompts & Flows to Test
+1. **Mutation & Persistence:** Open **Execution**, change `C04` budget or click `+₹5k Spend`, click **Save**, and hard-refresh the page — updated spend and projected visitors persist across reloads. Use **Settings → Reset Dataset to Original** to restore baseline metrics cleanly.
+2. **Time-Travel Integrity:** Set **As-Of Date** to `2025-03-14` (or click `Mar 14` above the chart) → active plan switches cleanly from `Attendee revised plan` (₹300k / `2,200` visitor goal) back to `Attendee launch plan` (₹240k / `1,800` visitor goal) with zero future April leakage.
+3. **AI Assistant Diagnosis:** Click **Talk to Assistant** → ask `"Diagnose bottlenecks and confirmed no-shows"` → reports `575` no-shows (`23%`), `88` waitlisted, and top no-show / opt-out campaigns.
+4. **Insight-to-Action Loop:** Ask `"Create a task for C02 Paid Social"` → renders an inline **Confirm & Apply** card before writing to the Execution Manager.
+5. **Missing-Data Refusal Guardrail:** Ask `"What is our venue capacity limit?"` or `"What was our ticket revenue?"` → explicitly states those fields are absent from the source dataset instead of hallucinating.
 
-### Known Limitations
-- `Attendee Dataset.xlsx` omits physical venue capacity, ticket pricing/revenue, college names, student demographics, and post-event NPS.
-- `Daily Marketing` reach/impressions are observational and do not prove causal incrementality.
+### Known Dataset Limitations
+- `Attendee Dataset.xlsx` does not include physical venue capacity, ticket pricing/revenue, sponsorship cashflows, individual college names, student demographics, or post-event NPS scores.
+- `Daily Marketing` impressions and reach metrics are observational and do not establish causal incrementality without a holdout experiment.
